@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Web Table</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+        button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Dynamic Web Table</h2>
+    <table id="dynamicTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>John Doe</td><td>28</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
+            <tr><td>2</td><td>Jane Smith</td><td>30</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
+            <tr><td>3</td><td>Mike Johnson</td><td>25</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
+            <tr><td>4</td><td>Emily Davis</td><td>27</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
+            <tr><td>5</td><td>Chris Brown</td><td>29</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
+            <tr><td>6</td><td>Patricia White</td><td>31</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
+            <tr><td>7</td><td>Robert Green</td><td>26</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
+            <tr><td>8</td><td>Linda Black</td><td>32</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
+            <tr><td>9</td><td>David Wilson</td><td>24</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
+            <tr><td>10</td><td>Sarah Miller</td><td>28</td><td><button onclick="deleteRow(this)">Delete</button></td></tr>
+        </tbody>
+    </table>
+    <button onclick="addRow()">Add Row</button>
+    <script>
+        let idCounter = 11;
+        function addRow() {
+            let table = document.getElementById("dynamicTable").getElementsByTagName('tbody')[0];
+            let newRow = table.insertRow();
+            newRow.innerHTML = `<td>${idCounter}</td><td>Person ${idCounter}</td><td>${20 + idCounter}</td><td><button onclick="deleteRow(this)">Delete</button></td>`;
+            idCounter++;
+        }
+        function deleteRow(button) {
+            let row = button.parentNode.parentNode;
+            row.parentNode.removeChild(row);
+        }
+    </script>
+</body>
+</html>

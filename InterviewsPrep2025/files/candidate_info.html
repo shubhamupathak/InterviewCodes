@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Info</title>
+    <script>
+        let candidates = JSON.parse(localStorage.getItem("candidates")) || [];
+        let currentPage = 1;
+        let entriesPerPage = 10;
+
+        function loadCandidates() {
+            let tableBody = document.getElementById("candidateTableBody");
+            let searchValue = document.getElementById("search").value.toLowerCase();
+            let filteredCandidates = candidates.filter(candidate => 
+                candidate.name.toLowerCase().includes(searchValue)
+            );
+
+            let start = (currentPage - 1) * entriesPerPage;
+            let end = start + entriesPerPage;
+            let paginatedCandidates = filteredCandidates.slice(start, end);
+
+            tableBody.innerHTML = ""; // Clear table
+
+            paginatedCandidates.forEach(candidate => {
+                let row = `<tr>
+                    <td>${candidate.name}</td>
+                    <td>${candidate.education}</td>
+                    <td>${candidate.address}</td>
+                </tr>`;
+                tableBody.innerHTML += row;
+            });
+
+            updatePagination(filteredCandidates.length);
+        }
+
+        function updatePagination(totalEntries) {
+            let totalPages = Math.ceil(totalEntries / entriesPerPage);
+            let paginationDiv = document.getElementById("pagination");
+            paginationDiv.innerHTML = "";
+
+            for (let i = 1; i <= totalPages; i++) {
+                paginationDiv.innerHTML += `<button onclick="goToPage(${i})">${i}</button> `;
+            }
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            loadCandidates();
+        }
+
+        function changeEntriesPerPage(value) {
+            entriesPerPage = parseInt(value);
+            currentPage = 1;
+            loadCandidates();
+        }
+
+        window.onload = loadCandidates;
+    </script>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        #pagination button {
+            margin: 5px;
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Candidate Information</h2>
+    
+    <label for="search">Search Candidate:</label>
+    <input type="text" id="search" onkeyup="loadCandidates()" placeholder="Search by name..."><br><br>
+
+    <label for="entries">Entries per page:</label>
+    <select id="entries" onchange="changeEntriesPerPage(this.value)">
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="30">30</option>
+        <option value="40">40</option>
+        <option value="50">50</option>
+    </select><br><br>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Education</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody id="candidateTableBody"></tbody>
+    </table>
+
+    <div id="pagination"></div>
+</body>
+</html>

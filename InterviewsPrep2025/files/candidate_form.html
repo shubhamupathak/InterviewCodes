@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Form</title>
+</head>
+<body>
+    <h2>Candidate Form</h2>
+
+    <!-- Form inside an iframe -->
+    <iframe id="formFrame" width="500" height="300"></iframe>
+
+    <script>
+        // Dynamically create the form inside the iframe
+        document.getElementById("formFrame").srcdoc = `
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Form</title>
+            </head>
+            <body>
+                <h2>Fill Candidate Details</h2>
+
+                <label for="name">Name:</label>
+                <input type="text" id="name"><br><br>
+
+                <label for="education">Education:</label>
+                <input type="text" id="education"><br><br>
+
+                <label for="address">Address:</label>
+                <input type="text" id="address"><br><br>
+
+                <button onclick="parent.submitForm()">Submit</button>
+                <button type="reset">Cancel</button>
+            </body>
+            </html>
+        `;
+
+        function submitForm() {
+            let formDocument = document.getElementById("formFrame").contentDocument;
+            let name = formDocument.getElementById("name").value.trim();
+            let education = formDocument.getElementById("education").value.trim();
+            let address = formDocument.getElementById("address").value.trim();
+
+            if (!name || !education || !address) {
+                alert("Please fill all fields.");
+                return;
+            }
+
+            let candidates = JSON.parse(localStorage.getItem("candidates")) || [];
+
+            // Check for duplicate entry
+            let duplicate = candidates.some(candidate => 
+                candidate.name === name && candidate.education === education && candidate.address === address
+            );
+
+            if (duplicate) {
+                alert("Candidate entry already exists! Please enter unique information.");
+                return;
+            }
+
+            // Add new candidate
+            candidates.push({ name, education, address });
+            localStorage.setItem("candidates", JSON.stringify(candidates));
+
+            alert("Form submitted successfully!");
+            window.open("candidate_info.html", "_blank"); // Open Candidate Info page in new window
+        }
+    </script>
+</body>
+</html>
